@@ -1,0 +1,16 @@
+{
+  "name": "countdown-timer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && aws s3 sync dist/ s3://remote.saber-sport.com --delete --cache-control max-age=31536000,public && aws s3 cp dist/index.html s3://remote.saber-sport.com/index.html --cache-control max-age=0,no-cache,no-store,must-revalidate"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.1.7"
+  }
+}
